@@ -1,0 +1,33 @@
+services:
+  auth:
+    build:
+      context: ../   # корень проекта 
+      dockerfile: services/auth/Dockerfile
+    container_name: auth
+    ports:
+      - "8081:8081"
+      - "50051:50051"
+    environment:
+      - AUTH_HTTP_PORT=8081
+      - AUTH_GRPC_PORT=50051
+    networks:
+      - app-network
+
+  tasks:
+    build:
+      context: ../   # корень проекта
+      dockerfile: services/tasks/Dockerfile
+    container_name: tasks
+    ports:
+      - "8082:8082"
+    environment:
+      - TASKS_PORT=8082
+      - AUTH_GRPC_ADDR=auth:50051
+    depends_on:
+      - auth
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

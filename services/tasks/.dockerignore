@@ -1,0 +1,6 @@
+.git
+*.log
+tmp/
+bin/
+*.md
+.DS_Store
